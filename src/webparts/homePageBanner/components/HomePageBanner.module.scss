@@ -1,0 +1,625 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.homePageBanner {
+  overflow: hidden;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+  font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif;
+
+  &.teams {
+    font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif;
+  }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}
+
+.Banner_hero {
+  position: relative;
+  height: 320px;
+  overflow: hidden;
+  width: 100%;
+  min-height: 220px;
+  font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif !important;
+}
+
+.Banner_heroSlider {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  font-family: inherit;
+}
+
+.Banner_heroSlide {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  opacity: 0;
+  transition: opacity 1s ease;
+  font-family: inherit;
+}
+
+.Banner_heroSlide.Banner_active {
+  opacity: 1;
+}
+
+.Banner_heroSlide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.Banner_heroOverlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top,
+      rgba(0, 0, 0, 0.75) 0%,
+      rgba(0, 0, 0, 0.4) 30%,
+      rgba(0, 0, 0, 0.15) 100%);
+  z-index: 1;
+}
+
+.Banner_heroContent {
+  position: absolute;
+  bottom: 0;
+  right: 0;
+  left: 0;
+  padding: 3rem 3rem 5.5rem 3rem;
+  max-width: 1400px;
+  margin: 0 auto;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  direction: inherit;
+  text-align: start;
+  font-family: inherit;
+}
+
+.Banner_heroBadge {
+  display: inline-block;
+  background: var(--Banner_primary, #ccc4a7);
+  color: white;
+  padding: 0.6rem 1.5rem;
+  border-radius: 50px;
+  font-size: 0.85rem;
+  margin-left: 0;
+  margin-right: 0;
+  animation: Banner_fadeInUp 0.6s ease;
+  white-space: nowrap;
+  width: fit-content;
+  align-self: flex-star_fadeInUp 0.6s ease;
+  white-space: nowrap;
+  width: fit-content;
+  cursor: pointer;
+}
+
+.Banner_heroTitle {
+  font-size: 2.8rem;
+  font-weight: 700;
+  color: white;
+  margin-bottom: 0.75rem;
+  margin-top: 0;
+  text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+  animation: Banner_fadeInUp 0.6s ease 0.1s both;
+  text-align: start;
+  line-height: 1.3;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+.Banner_heroSubtitle {
+  font-size: 1.1rem;
+  color: rgba(255, 255, 255, 0.95);
+  animation: Banner_fadeInUp 0.6s ease 0.2s both;
+  margin: 0;
+  line-height: 1.5;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  text-align: start;
+  max-width: 100%;
+  -webkit-line-clamp: 2;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.Banner_heroDots {
+  position: absolute;
+  bottom: 1rem;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 0.75rem;
+  z-index: 3;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.Banner_navButton {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 3;
+  background: rgba(255, 255, 255, 0.01);
+  color: white;
+  border: 2px solid rgba(255, 255, 255, 0.2);
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  font-size: 1.5rem;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  padding: 0;
+  backdrop-filter: blur(4px);
+  direction: ltr;
+}
+
+.Banner_navButton:hover {
+  background: rgba(255, 255, 255, 0.45);
+  border-color: rgba(255, 255, 255, 0.6);
+  transform: translateY(-50%) scale(1.15);
+}
+
+.Banner_navButton:active {
+  background: rgba(255, 255, 255, 0.5);
+}
+
+.Banner_prevButton {
+  right: auto;
+  left: 1.5rem;
+}
+
+.Banner_nextButton {
+  right: 1.5rem;
+  left: auto;
+}
+
+.Banner_heroDot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.6);
+  cursor: pointer;
+  transition: background 0.3s ease, transform 0.3s ease;
+  border: none;
+  padding: 0;
+  flex-shrink: 0;
+}
+
+.Banner_heroDot.Banner_active {
+  background: white;
+  transform: scale(1.3);
+}
+
+.heroBannerAltText {
+  background: linear-gradient(0deg, rgba(0,0,0,.75) 0%, rgba(0,0,0,.4) 30%, rgba(0,0,0,.15) 100%);
+}
+
+@keyframes Banner_fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive - Extra Large (1200px+) */
+@media (min-width: 1200px) {
+  .Banner_hero {
+    height: 320px;
+  }
+
+  .Banner_heroContent {
+    padding: 4rem 3rem 5.5rem 4rem;
+  }
+
+  .Banner_heroSubtitle {
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .Banner_navButton {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    background: rgba(255, 255, 255, 0.01);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    top: auto;
+    transform: translateY(0);
+    bottom: 1.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .Banner_navButton:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .Banner_prevButton {
+    left: 1.2rem;
+    right: auto;
+  }
+
+  .Banner_nextButton {
+    right: 1.2rem;
+    left: auto;
+  }
+}
+
+/* Responsive - Extra Large + (1441px+) */
+@media (min-width: 1441px) {
+  .Banner_navButton {
+    top: 50%;
+    bottom: auto;
+    transform: translateY(-50%);
+  }
+
+  .Banner_navButton:hover {
+    transform: translateY(-50%) scale(1.15);
+  }
+}
+
+/* Responsive - Large (992px - 1199px) */
+@media (max-width: 1199px) {
+  .Banner_hero {
+    height: 360px;
+  }
+
+  .Banner_heroContent {
+    padding: 3.5rem 2.5rem 5.5rem 3rem;
+  }
+
+  .Banner_heroTitle {
+    font-size: 2.5rem;
+  }
+
+  .Banner_navButton {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    background: rgba(255, 255, 255, 0.01);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    top: auto;
+    transform: translateY(0);
+    bottom: 1.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .Banner_navButton:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .Banner_prevButton {
+    left: 1.2rem;
+    right: auto;
+  }
+
+  .Banner_nextButton {
+    right: 1.2rem;
+    left: auto;
+  }
+}
+
+/* Responsive - Medium (768px - 991px) */
+@media (max-width: 991px) {
+  .Banner_hero {
+    height: 300px;
+  }
+
+  .Banner_heroContent {
+    padding: 2rem 2rem 5rem 2rem;
+  }
+
+  .Banner_heroTitle {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+  }
+
+  .Banner_heroSubtitle {
+    font-size: 0.95rem;
+    line-height: 1.4;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .Banner_heroBadge {
+    font-size: 0.8rem;
+    padding: 0.5rem 1.2rem;
+    margin-bottom: 0.8rem;
+    cursor: pointer;
+  }
+
+  .Banner_navButton {
+    width: 44px;
+    height: 44px;
+    font-size: 1.3rem;
+    background: rgba(255, 255, 255, 0.01);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+    top: auto;
+    transform: translateY(0);
+    bottom: 1.5rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  }
+
+  .Banner_navButton:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .Banner_prevButton {
+    left: 1.2rem;
+    right: auto;
+  }
+
+  .Banner_nextButton {
+    right: 1.2rem;
+    left: auto;
+  }
+}
+
+/* Responsive - Tablet (576px - 767px) */
+@media (max-width: 768px) {
+  .Banner_hero {
+    height: 280px;
+  }
+
+  .Banner_heroContent {
+    padding: 1.5rem 1.5rem 5.5rem 1.5rem;
+  }
+
+  .Banner_heroTitle {
+    font-size: 1.25rem;
+    line-height: 1.3;
+    margin-bottom: 0.3rem;
+  }
+
+  .Banner_heroSubtitle {
+    font-size: 0.8rem;
+    line-height: 1.4;
+    -webkit-line-clamp: 2;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+
+  .Banner_heroBadge {
+    font-size: 0.75rem;
+    padding: 0.4rem 1rem;
+    margin-bottom: 0.6rem;
+    cursor: pointer;
+  }
+
+  .Banner_heroDots {
+    bottom: 3.8rem;
+    gap: 0.6rem;
+  }
+
+  .Banner_heroDot {
+    width: 8px;
+    height: 8px;
+  }
+
+  .Banner_navButton {
+    width: 42px;
+    height: 42px;
+    font-size: 1.2rem;
+    top: auto;
+    transform: translateY(0);
+    bottom: 0.65rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+
+    background: rgba(255, 255, 255, 0.01);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .Banner_navButton:hover {
+    background: rgba(255, 255, 255, 0.9);
+    transform: scale(1.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.3);
+  }
+
+  .Banner_prevButton {
+    left: 1.2rem;
+    right: auto;
+  }
+
+  .Banner_nextButton {
+    right: 1.2rem;
+    left: auto;
+  }
+}
+
+/* Responsive - Mobile (up to 575px) */
+@media (max-width: 575px) {
+  .Banner_hero {
+    height: 260px;
+  }
+
+  .Banner_heroContent {
+    padding: 1.2rem 1rem 5.5rem 1rem;
+  }
+
+  .Banner_heroBadge {
+    font-size: 0.68rem;
+    padding: 0.35rem 0.8rem;
+    margin-bottom: 0.5rem;
+    cursor: pointer;
+  }
+
+  .Banner_heroDots {
+    bottom: 3.5rem;
+    gap: 0.5rem;
+  }
+
+  .Banner_heroDot {
+    width: 7px;
+    height: 7px;
+  }
+
+  .Banner_navButton {
+    width: 40px;
+    height: 40px;
+    font-size: 1rem;
+    border-width: 2px;
+    border-color: rgba(255, 255, 255, 0.4);
+    top: auto;
+    transform: translateY(0);
+    bottom: 0.65rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    background: rgba(255, 255, 255, 0.01);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .Banner_navButton:hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.2);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .Banner_prevButton {
+    left: 0.8rem;
+    right: auto;
+  }
+
+  .Banner_nextButton {
+    right: 0.8rem;
+    left: auto;
+  }
+}
+
+/* Responsive - Small Mobile (up to 375px) */
+@media (max-width: 375px) {
+  .Banner_hero {
+    height: 220px;
+  }
+
+  .Banner_heroContent {
+    padding: 1rem 0.8rem 4.5rem 0.8rem;
+  }
+
+  .Banner_heroTitle {
+    font-size: 1.1rem;
+    margin-bottom: 0.3rem;
+  }
+
+  .Banner_heroBadge {
+    font-size: 0.65rem;
+    padding: 0.3rem 0.7rem;
+    margin-bottom: 0.4rem;
+    cursor: pointer;
+  }
+
+  .Banner_heroDots {
+    bottom: 3.1rem;
+  }
+
+  .Banner_navButton {
+    width: 38px;
+    height: 38px;
+    font-size: 0.95rem;
+    top: auto;
+    transform: translateY(0);
+    bottom: 0.6rem;
+    border-radius: 50%;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+
+    background: rgba(255, 255, 255, 0.01);
+    color: white;
+    border: 2px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .Banner_navButton:hover {
+    background: rgba(255, 255, 255, 0.95);
+    transform: scale(1.15);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.25);
+  }
+
+  .Banner_prevButton {
+    left: 0.6rem;
+    right: auto;
+  }
+
+  .Banner_nextButton {
+    right: 0.6rem;
+    left: auto;
+  }
+}
+
+// Full width webpart css overrides
+// :global {
+//   // div[data-automation-id="CanvasSection"]>div>div:first-child {
+//   //   display: none !important;
+//   // }
+
+//   div[data-automation-id="CanvasSection"]>div>div:nth-child(1) {
+//     margin: 0px !important;
+//     padding: 0px !important;
+//   }
+
+//   div[data-automation-id="CanvasSection"] {
+//     padding: 0px !important;
+//   }
+
+//   div[data-automation-id="CanvasZone"] {
+//     padding: 0px !important
+//   }
+
+//   div[data-automation-id="CanvasLayout"] > div:nth-child(1) > div[data-automation-id="CanvasZone"] > div[data-automation-id="CanvasZone-SectionContainer"] {
+//     max-width: 100% !important;
+//   }
+// } 

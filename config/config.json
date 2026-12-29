@@ -1,0 +1,92 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/config.2.0.schema.json",
+  "version": "2.0",
+  "bundles": {
+    "contact-page-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/contactPage/ContactPageWebPart.js",
+          "manifest": "./src/webparts/contactPage/ContactPageWebPart.manifest.json"
+        }
+      ]
+    },
+    "training-course-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/trainingCourse/TrainingCourseWebPart.js",
+          "manifest": "./src/webparts/trainingCourse/TrainingCourseWebPart.manifest.json"
+        }
+      ]
+    },
+    "home-page-banner-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/homePageBanner/HomePageBannerWebPart.js",
+          "manifest": "./src/webparts/homePageBanner/HomePageBannerWebPart.manifest.json"
+        }
+      ]
+    },
+    "home-page-quick-access-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/homePageQuickAccess/HomePageQuickAccessWebPart.js",
+          "manifest": "./src/webparts/homePageQuickAccess/HomePageQuickAccessWebPart.manifest.json"
+        }
+      ]
+    },
+    "home-page-event-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/homePageEvent/HomePageEventWebPart.js",
+          "manifest": "./src/webparts/homePageEvent/HomePageEventWebPart.manifest.json"
+        }
+      ]
+    },
+    "home-page-company-procedures-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/homePageCompanyProcedures/HomePageCompanyProceduresWebPart.js",
+          "manifest": "./src/webparts/homePageCompanyProcedures/HomePageCompanyProceduresWebPart.manifest.json"
+        }
+      ]
+    },
+    "home-page-flash-news-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/homePageFlashNews/HomePageFlashNewsWebPart.js",
+          "manifest": "./src/webparts/homePageFlashNews/HomePageFlashNewsWebPart.manifest.json"
+        }
+      ]
+    },
+    "home-page-photo-gallery-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/homePagePhotoGallery/HomePagePhotoGalleryWebPart.js",
+          "manifest": "./src/webparts/homePagePhotoGallery/HomePagePhotoGalleryWebPart.manifest.json"
+        }
+      ]
+    },
+    "home-page-quick-links-web-part": {
+      "components": [
+        {
+          "entrypoint": "./lib/webparts/homePageQuickLinks/HomePageQuickLinksWebPart.js",
+          "manifest": "./src/webparts/homePageQuickLinks/HomePageQuickLinksWebPart.manifest.json"
+        }
+      ]
+    }
+  },
+  "externals": {},
+  "localizedResources": {
+    "ContactPageWebPartStrings": "lib/webparts/contactPage/loc/{locale}.js",
+    "TrainingCourseWebPartStrings": "lib/webparts/trainingCourse/loc/{locale}.js",
+    "HomePageBannerWebPartStrings": "lib/webparts/homePageBanner/loc/{locale}.js",
+    "PropertyControlStrings": "node_modules/@pnp/spfx-property-controls/lib/loc/{locale}.js",
+    "HomePageQuickAccessWebPartStrings": "lib/webparts/homePageQuickAccess/loc/{locale}.js",
+    "ControlStrings": "node_modules/@pnp/spfx-controls-react/lib/loc/{locale}.js",
+    "HomePageEventWebPartStrings": "lib/webparts/homePageEvent/loc/{locale}.js",
+    "HomePagePhotoGalleryWebPartStrings": "lib/webparts/homePagePhotoGallery/loc/{locale}.js",
+    "HomePageCompanyProceduresWebPartStrings": "lib/webparts/homePageCompanyProcedures/loc/{locale}.js",
+    "HomePageFlashNewsWebPartStrings": "lib/webparts/homePageFlashNews/loc/{locale}.js",
+    "HomePageQuickLinksWebPartStrings": "lib/webparts/homePageQuickLinks/loc/{locale}.js"
+  }
+}

@@ -1,0 +1,462 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+// ─── Breakpoints ──────────────────────────────────────────────────────────────
+// > 1024px   → 3 columns
+// 641–1024px → 2 columns (tablet)
+// ≤ 640px   → 2 columns (mobile)
+// ≤ 320px   → 2 columns, compact
+
+$primary: #ccc4a7;
+$primary-dark: #b8af94;
+$primary-light: #d9d3bc;
+$secondary: #231F20;
+$accent: #9A8362;
+$text-dark: #2A2218;
+$text-light: #666666;
+$bg-light: #F7F4EE;
+$bg-white: #FFFFFF;
+$shadow-soft: 0 4px 20px rgba(204, 196, 167, 0.15);
+$shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+$shadow-hover: 0 12px 40px rgba(204, 196, 167, 0.25);
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ─── Section wrapper ──────────────────────────────────────────────────────────
+.quickAccess_section {
+  font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif;
+  box-sizing: border-box;
+  width: 100%;
+  padding: 0;
+}
+
+// ─── Section title ────────────────────────────────────────────────────────────
+.quickAccess_sectionTitle {
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0 0 1.25rem 0;
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+
+  &::before {
+    content: '';
+    width: 4px;
+    min-width: 4px;
+    height: 24px;
+    background: $primary;
+    border-radius: 2px;
+    flex-shrink: 0;
+  }
+}
+
+// ─── Grid ─────────────────────────────────────────────────────────────────────
+.quickAccess_grid {
+  display: grid;
+  // KEY FIX: stretch makes all cards in a row the same height
+  align-items: stretch;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.25rem;
+  margin-bottom: 2rem;
+  width: 100%;
+  box-sizing: border-box;
+
+  // Limit to 2 rows with scrollbar
+  max-height: 400px;
+  overflow-y: auto;
+  // padding-right: 0.5rem;
+
+  // Custom scrollbar styling - Webkit browsers (Chrome, Safari, Edge)
+  &::-webkit-scrollbar {
+    width: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: transparent;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: linear-gradient(180deg, $primary 0%, $accent 100%);
+    border-radius: 3px;
+    transition: background 0.3s ease;
+
+    &:hover {
+      background: linear-gradient(180deg, $primary-dark 0%, $accent 100%);
+    }
+
+    &:active {
+      background: $accent;
+    }
+  }
+
+  &::-webkit-scrollbar-thumb:window-inactive {
+    background: rgba(204, 196, 167, 0.5);
+  }
+
+  // Firefox
+  scrollbar-width: thin;
+  scrollbar-color: $primary transparent;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1rem;
+    max-height: 580px;
+    // padding-right: 0.5rem;
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.75rem;
+    margin-bottom: 1.25rem;
+    max-height: 520px;
+    // padding-right: 0.5rem;
+  }
+
+  @media (max-width: 320px) {
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0.5rem;
+    max-height: 480px;
+    // padding-right: 0.5rem;
+  }
+}
+
+// ─── Card ─────────────────────────────────────────────────────────────────────
+.quickAccess_card {
+  // KEY FIX: height: 100% fills the grid row; flex-direction: column
+  // keeps icon on top and text below — matching the original HTML exactly
+  height: 100%;
+  background: $bg-white;
+  border-radius: $radius-md;
+  padding: 1rem;
+  box-shadow: $shadow-soft;
+  transition: $transition;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  width: 100%;
+
+  // Top-border accent line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    inset-inline-start: 0;
+    width: 100%;
+    height: 3px;
+    background: linear-gradient(90deg, $accent 0%, $primary 100%);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover {
+      transform: translateY(-4px);
+      box-shadow: $shadow-hover;
+      text-decoration: none;
+
+      &::before {
+        transform: scaleX(1);
+      }
+
+      // .quickAccess_cardIcon {
+      //   background: $primary-light;
+
+      //   :global(i) {
+      //     color: $secondary !important;
+      //   }
+
+      //   :global(svg) {
+      //     fill: $secondary;
+      //   }
+      // }
+    }
+  }
+
+  &:active {
+    transform: scale(0.98);
+    box-shadow: 0 2px 10px rgba(204, 196, 167, 0.2);
+  }
+
+  @media (max-width: 1024px) {
+    padding: 1.25rem;
+    border-radius: 10px;
+  }
+
+  // KEY FIX: mobile stays column (icon top, text below) — NOT row
+  // This matches the original HTML which never used flex-direction: row
+  @media (max-width: 640px) {
+    flex-direction: column;
+    padding: 1rem;
+    border-radius: 10px;
+  }
+
+  @media (max-width: 320px) {
+    padding: 0.75rem;
+  }
+}
+
+.quickAccess_section[dir="rtl"] .quickAccess_card::before {
+  transform-origin: right;
+}
+
+// ─── Icon container ───────────────────────────────────────────────────────────
+.quickAccess_cardIcon {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  // KEY FIX: transparent bg matches original HTML (.quick-card-icon has no bg)
+  background: transparent;
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  // KEY FIX: margin-bottom keeps space between icon and text in column layout
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+  transition: $transition;
+
+  // Font Awesome icon — primary brand color matching original HTML
+  :global(i) {
+    color: $primary;
+    font-size: 2rem;
+    transition: color 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  :global(svg) {
+    width: 24px;
+    height: 24px;
+    fill: $primary;
+    transition: fill 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  @media (max-width: 640px) {
+    margin-bottom: 0.75rem;
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    border-radius: 8px;
+
+    :global(i) {
+      font-size: 1.3rem;
+    }
+
+    :global(svg) {
+      width: 20px;
+      height: 20px;
+    }
+  }
+
+  @media (max-width: 320px) {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+
+    :global(i) {
+      font-size: 1.1rem;
+    }
+
+    :global(svg) {
+      width: 18px;
+      height: 18px;
+    }
+  }
+}
+
+// ─── Text content wrapper ─────────────────────────────────────────────────────
+.quickAccess_cardContent {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  min-width: 0;
+}
+
+// ─── Card title ───────────────────────────────────────────────────────────────
+.quickAccess_cardTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: $text-dark;
+  margin: 0 0 0.25rem 0;
+  line-height: 1.6;
+  text-align: start;
+
+  @media (max-width: 320px) {
+    font-size: 0.85rem;
+    white-space: normal;
+  }
+}
+
+// ─── Card description ─────────────────────────────────────────────────────────
+.quickAccess_cardDesc {
+  font-size: 0.85rem;
+  color: black;
+  font-family: 'AlchemistPro', 'Segoe UI', sans-serif;
+  margin: 0;
+  line-height: 1.6;
+
+  // Limit to 3 lines with hidden scrollbar
+  max-height: calc(1.4em * 3);
+  overflow-y: auto;
+  word-wrap: break-word;
+
+  // Hide scrollbar but keep scrolling functionality
+  // Firefox
+  scrollbar-width: none;
+
+  text-align: start;
+
+  // Chrome, Safari, Edge
+  &::-webkit-scrollbar {
+    display: none;
+  }
+
+  // IE and Edge Legacy
+  -ms-overflow-style: none;
+}
+
+// ─── Slide-up animation ───────────────────────────────────────────────────────
+@keyframes quickAccess_slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.quickAccess_slideUp {
+  animation: quickAccess_slideUp 0.4s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+  opacity: 0;
+
+  @media (prefers-reduced-motion: reduce) {
+    animation: none;
+    opacity: 1;
+  }
+}
+
+// ─── Replace your existing .quickAccess_cardIcon block with this ─────────────
+
+.quickAccess_cardIcon {
+  width: 50px;
+  height: 50px;
+  min-width: 50px;
+  background: transparent; // matches original HTML — no background on icon wrapper
+  border-radius: $radius-sm;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+  transition: $transition;
+
+  // Mobile
+  @media (max-width: 640px) {
+    width: 44px;
+    height: 44px;
+    min-width: 44px;
+    margin-bottom: 0.75rem;
+  }
+
+  @media (max-width: 320px) {
+    width: 38px;
+    height: 38px;
+    min-width: 38px;
+  }
+}
+
+// ─── Image — sized to match the 2rem FA icon visual weight ───────────────────
+.quickAccess_cardImage {
+  width: 32px; // same visual size as font-size: 2rem icon
+  height: 32px;
+  object-fit: contain; // keeps aspect ratio, no cropping
+  display: block;
+  // Smooth color transition on card hover (matches icon color transition)
+  transition: $transition;
+
+  @media (max-width: 640px) {
+    width: 26px; // matches font-size: 1.3rem on mobile
+    height: 26px;
+  }
+
+  @media (max-width: 320px) {
+    width: 22px; // matches font-size: 1.1rem on small phones
+    height: 22px;
+  }
+}
+
+// ─── Card hover — keep icon area transparent (matches original HTML) ─────────
+// In your .quickAccess_card hover block, update the icon hover to:
+//
+// &:hover {
+//   .quickAccess_cardIcon {
+//     background: transparent;   // NOT $primary-light — original has no hover bg on icon
+//   }
+// }
+
+:global {
+  div[data-automation-id="CanvasLayout"]>div:nth-child(2)>div[data-automation-id="CanvasZone"]>div[data-automation-id="CanvasZone-SectionContainer"] {
+    max-width: 1340px !important;
+  }
+
+  div[data-automation-id="CanvasLayout"]>div:nth-child(2)>div[data-automation-id="CanvasZone"] {
+    background-color: $bg-light !important;
+  }
+}
+
+.quickAccess_noDataLabel {
+  padding: 1rem 0;
+  margin: 0;
+  font-size: 0.9rem;
+  color: $text-light;
+  text-align: center;
+}
+
+/* ---- Mobile (≤768px) ---- */
+@media (max-width: 768px) {
+  .quickAccess_sectionTitle{
+    font-size: 1.05rem;
+    margin-bottom: 0.875rem;
+  }
+
+  .quickAccess_card {
+    padding: 0.75rem;
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  .quickAccess_cardIcon {
+    width: 44px;
+    height: 44px;
+    margin-bottom: 0;
+    flex-shrink: 0;
+  }
+
+  .quickAccess_cardContent{
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .quickAccess_cardTitle {
+    font-size: 0.8rem;
+    font-weight: 600;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .quickAccess_cardDesc {
+    font-size: 0.7rem;
+  }
+}

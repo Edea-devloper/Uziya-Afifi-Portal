@@ -1,0 +1,558 @@
+// ── Design Tokens ──────────────────────────────────────────
+$primary: #ccc4a7;
+$primaryDark: #b8af94;
+$primaryLight: #d9d3bc;
+$secondary: #1A1A2E;
+$textDark: #2D2D2D;
+$textLight: #666666;
+$bgLight: #F8FAFA;
+$shadowSoft: 0 4px 20px rgba(204, 196, 167, 0.15);
+$shadowHover: 0 12px 40px rgba(204, 196, 167, 0.25);
+$radiusSm: 8px;
+$radiusMd: 12px;
+$radiusLg:20px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+
+
+:global {
+  body {
+    background-color: #F8FAFA !important;
+  }
+  .CanvasZone,
+  .CanvasSection {
+    background-color: #F8FAFA !important;
+  }
+  #spPageCanvasContent {
+    height: 100%;
+
+    .SPCanvas {
+      height: 100%;
+
+      .SPCanvas-canvas {
+        height: 100%
+      }
+    }
+  }
+}
+
+.Contactcontainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem 3rem;
+  background: $bgLight;
+  font-family: "Blender", "Copperplate", "Frutiger LT Arabic", sans-serif;
+  box-sizing: border-box;
+  min-height: 100vh !important;
+}
+
+.contactSection {
+  background: linear-gradient(180deg,
+      rgba(204, 196, 167, 0.1) 0%,
+      $bgLight 100%);
+  border-radius: $radiusLg;
+  overflow: hidden;
+  box-shadow: $shadowSoft;
+}
+
+/* Header */
+.Contactheader {
+background: linear-gradient(135deg, rgba(204, 196, 167, 0.3) 0%, rgba(204, 196, 167, 0.1) 100%);
+padding: 2rem 2.5rem;
+border-bottom: 1px solid rgba(204, 196, 167, 0.3);
+}
+.ContactTitle{
+  font-size: 1.8rem;
+    font-weight: 700;
+    color:#2D2D2D;
+    text-align: center;
+    margin-bottom: 1.5rem;
+}
+
+.contactsSearchRow {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  justify-content: center;
+  flex-wrap: wrap;
+}
+
+.resultbody {
+  padding: 2rem 2.5rem;
+}
+
+.searchBox {
+  position: relative;
+  flex: 1;
+  max-width: 500px;
+
+  input {
+    width: 100%;
+    padding: 0.875rem 1.25rem;
+    padding-left: 3rem;
+    padding-right: 3rem;
+    font-size: 1rem;
+    font-family: inherit;
+    border: 2px solid #e0e0e0;
+    border-radius: 8px;
+    background: white;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-sizing: border-box;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: #ccc4a7;
+    box-shadow: 0 0 0 3px rgba(204, 196, 167, 0.2);
+  }
+
+  input::placeholder {
+    color: $textLight;
+  }
+
+  .searchboxicon {
+    position: absolute;
+    left: 1rem;
+    top: 50%;
+    transform: translateY(-50%);
+
+    >svg {
+      width: 20px;
+      height: 20px;
+      stroke: #666666;
+      fill: none;
+    }
+  }
+
+  .clearSearchButton {
+    position: absolute;
+    right: .75rem;
+    top: 50%;
+    z-index: 1;
+    transform: translateY(-50%);
+    width: 1.75rem;
+    height: 1.75rem;
+    border: 0;
+    border-radius: 50%;
+    padding: 0;
+    background: transparent;
+    color: #666;
+    font-size: 1.35rem;
+    line-height: 1;
+    cursor: pointer;
+
+    &:hover { background: #f0f0f0; color: #222; }
+  }
+}
+
+/* Result */
+.resultText {
+  text-align: center;
+  margin-bottom: 1.5rem;
+  font-size: 0.9rem;
+  color: $textLight;
+}
+
+//grid - contact-card details
+
+.contactsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+.contactCard {
+  display: flex;
+  align-items: flex-start;
+  gap: 1.25rem;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: $radiusMd;
+  border-inline-start: 4px solid $primary;
+  box-shadow: $shadowSoft;
+  transition: $transition;
+}
+
+.contactCard:hover {
+  transform: translateY(-3px);
+  box-shadow: $shadowHover;
+}
+
+.contactAvatar {
+  width: 70px;
+  height: 70px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #e8e8e8 0%, #d0d0d0 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  overflow: hidden;
+}
+
+.contactAvatar svg {
+  width: 40px;
+  height: 40px;
+  fill: #999;
+}
+
+.contactAvatar img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.contactInfo {
+  flex: 1;
+  text-align: start;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.contactName {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #2D2D2D;
+  margin-bottom: 0.5rem;
+  width: 100%;
+  text-align: start;
+  // height: 28px;
+}
+
+.contactEmail {
+  font-size: 0.9rem;
+  color: $primaryDark;
+  text-decoration: none;
+  display: block;
+  margin-bottom: 0.25rem;
+  transition: all 0.3s ease;
+  width: 100%;
+  text-align: start;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.contactEmail:hover {
+  color: $textDark;
+}
+
+.contactDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+  margin-top: 0.75rem;
+  padding-top: 0.75rem;
+  border-top: 1px solid $bgLight;
+  width: 100%;
+  align-items: stretch;
+}
+
+.contactDetail {
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  align-items: flex-start;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  width: 100%;
+  text-align: start;
+  direction: inherit;
+}
+
+.contactDetailLabel {
+  font-weight: 600;
+  min-width: 100px;
+  color: #2D2D2D;
+}
+
+.contactDetailValue {
+  color: $textLight;
+}
+
+.contactDetailValue a {
+  color: $primaryDark;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.contactDetailValue a:hover {
+  color: $textDark;
+}
+
+.slideup {
+  animation: slideUp 0.6s ease both;
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive only - Contact Grid Section */
+@media (max-width: 768px) {
+  .Contactcontainer {
+    padding: 1.5rem;
+  }
+
+  .Contactheader {
+    padding: 1.5rem;
+  }
+
+  .resultbody {
+    padding: 1.5rem;
+  }
+
+  .contactSearchRow {
+    flex-direction: column;
+  }
+
+  .searchBox {
+    width: 100%;
+    max-width: none;
+  }
+
+  .contactCard {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .contactAvatar {
+    margin: 0 auto;
+  }
+
+  .contactInfo {
+    align-items: center;
+    text-align: center;
+    width: 100%;
+  }
+
+  .contactName,
+  .contactEmail {
+    text-align: center;
+  }
+
+  .contactDetail {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 1200px) {
+  .contactsGrid {
+    grid-template-columns: 1fr;
+  }
+}
+
+:global {
+  .commandBarWrapper{
+    display: none !important;
+    background-color: #f7f4ee !important;
+  }
+  #spPageCanvasContent {
+    .SPCanvas {
+      // height: 93.4% !important;
+      .SPCanvas-canvas {
+        .CanvasComponent {
+          div[data-automation-id="CanvasZone"] {
+            padding: 0;
+
+            div[data-automation-id="CanvasZone-SectionContainer"] {
+              max-width: 100%;
+              padding-left: 0;
+              padding-right: 0;
+
+              div[data-automation-id="CanvasSection"] {
+                padding-left: 0;
+                padding-right: 0;
+
+                .ControlZone {
+                  margin: 0;
+                  padding: 0;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+//scroll width fix
+div[data-automation-id="contentScrollRegion"]::-webkit-scrollbar {
+  width: 5px;
+}
+
+/* Track */
+::-webkit-scrollbar-track {
+  box-shadow: inset 0 0 5px grey; 
+  border-radius: 5px;
+}
+ 
+/* Handle */
+div[data-automation-id="contentScrollRegion"]::-webkit-scrollbar-thumb {
+  background: #71706f; 
+  border-radius: 10px;
+}
+.advancedSearchButton {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  border: 0;
+  border-radius: $radiusSm;
+  padding: .875rem 1.5rem;
+  background: #f0c14b;
+  color: $textDark;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+}
+
+.advancedSearchButton > svg {
+  width: 18px;
+  height: 18px;
+  fill: $textDark;
+  transition: $transition;
+}
+
+.advancedSearchButton[aria-expanded="true"] > svg {
+  transform: rotate(180deg);
+}
+
+.advancedSearchButton:hover {
+  background: #e0b43a;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 15px rgba(240, 193, 75, .3);
+}
+
+.groupingControl {
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: $radiusSm;
+  padding: .55rem .75rem;
+  min-height: 48px;
+  box-sizing: border-box;
+  transition: $transition;
+
+  select {
+    border: 0;
+    background: transparent;
+    color: $textDark;
+    font: inherit;
+    min-width: 120px;
+    cursor: pointer;
+  }
+  select:focus { outline: none; }
+  option {
+    padding: .5rem 1rem;
+    background: $bgLight;
+    color: $textDark;
+    font-family: inherit;
+  }
+  option:checked { background: $primary; }
+  option:hover { background: $primaryLight; }
+}
+
+.groupingControl:focus-within {
+  border-color: $primary;
+  box-shadow: 0 0 0 3px rgba(204, 196, 167, .2);
+}
+
+.advancedSearchPanel {
+  padding: 1.5rem 2.5rem;
+  background: #fff;
+  border-bottom: 1px solid rgba(204, 196, 167, .3);
+  animation: slideDown .3s ease;
+}
+
+@keyframes slideDown {
+  from { opacity: 0; transform: translateY(-10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.advancedSearchGrid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 1rem;
+}
+
+.advancedSearchActions {
+  display: flex;
+  justify-content: flex-end;
+  margin-top: 1rem;
+}
+
+.clearFiltersButton {
+  border: 1px solid $primary;
+  border-radius: $radiusSm;
+  padding: .65rem 1rem;
+  background: #fff;
+  color: $primary;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover { background: $primaryLight; }
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: .5rem;
+
+  label { font-size: .85rem; font-weight: 600; color: $textDark; text-align: start; }
+  select { padding: .75rem 1rem; border: 1px solid #e0e0e0; border-radius: $radiusSm; background: $bgLight; font: inherit; transition: $transition; }
+  select:focus { outline: none; border-color: $primary; }
+}
+
+.contactGroup + .contactGroup { margin-top: 2.25rem; }
+
+.groupHeader {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.25rem;
+  padding: .9rem 1.25rem;
+  background: linear-gradient(135deg, $primary 0%, $primaryDark 100%);
+  border: 0;
+  border-radius: $radiusMd;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+  text-align: start;
+  transition: $transition;
+
+  &:hover { filter: brightness(.97); }
+  &:focus-visible { outline: 2px solid $secondary; outline-offset: 2px; }
+  span:first-child { font-size: 1.25rem; font-weight: 700; }
+  span:nth-child(2) { padding: .15rem .65rem; border-radius: 999px; background: rgba(255, 255, 255, .25); font-size: .85rem; font-weight: 600; }
+  > svg { margin-inline-start: auto; width: 22px; height: 22px; fill: #fff; transition: transform .25s ease; }
+  &[aria-expanded="false"] { margin-bottom: 0; }
+  &[aria-expanded="false"] > svg { transform: rotate(90deg); }
+}
+
+.noResults { text-align: center; padding: 3rem 1rem; color: $textLight; font-size: 1rem; }
+
+@media (max-width: 900px) {
+  .advancedSearchGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+@media (max-width: 768px) {
+  .advancedSearchButton, .groupingControl { width: 100%; justify-content: center; }
+  .advancedSearchPanel { padding: 1.5rem; }
+  .advancedSearchGrid { grid-template-columns: 1fr; }
+}

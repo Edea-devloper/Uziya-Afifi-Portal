@@ -1,0 +1,844 @@
+// ── Design Tokens ──────────────────────────────────────────
+$primary: #ccc4a7;
+$primaryDark: #b8af94;
+$secondary: #1A1A2E;
+$textDark: #2D2D2D;
+$textLight: #666666;
+$bgLight: #F7F4EE;
+$shadowSoft: 0 4px 20px rgba(204, 196, 167, 0.15);
+$shadowHover: 0 12px 40px rgba(204, 196, 167, 0.25);
+$radiusSm: 8px;
+$radiusMd: 12px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+
+// ── Global Overrides ───────────────────────────────────────
+
+body {
+  background: $bgLight !important;
+}
+
+:global {
+  div[data-automation-id="CanvasZone-SectionContainer"] {
+    max-width: none !important;
+  }
+
+  .CanvasZone,
+  .CanvasSection {
+    background-color: $bgLight !important;
+  }
+
+  div[data-automation-id="CanvasControl"] {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  div[data-automation-id="CanvasSection"] {
+    padding: 0 !important;
+  }
+
+  div[data-automation-id="CanvasZone"] {
+    padding: 0 !important;
+  }
+
+  #spPageCanvasContent {
+    height: 100%;
+
+    .SPCanvas {
+      height: 100%;
+
+      .SPCanvas-canvas {
+        height: 100%;
+        background:$bgLight !important;
+      }
+    }
+  }
+
+  .spAppAndPropertyPanelContainer {
+    padding: 0 !important;
+  }
+}
+
+// ── Hero Banner ────────────────────────────────────────────
+
+.heroBanner {
+  padding: 4rem 3rem;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif;
+
+  &::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+    opacity: 0.5;
+    z-index: 0;
+  }
+
+  h1 {
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: #fff;
+    margin: 0 0 1rem;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    position: relative;
+    z-index: 1;
+  }
+
+  p {
+    font-size: 1.1rem;
+    color: rgba(255, 255, 255, 0.9);
+    max-width: 600px;
+    margin: 0 auto;
+    position: relative;
+    z-index: 1;
+  }
+}
+
+.loaderWrapper {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 300px;
+  width: 100%;
+}
+
+.spinner {
+  width: 44px;
+  height: 44px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #0078d4;
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+.heroBannerAltText {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.heroBannerAltText {
+  color: rgba(255, 255, 255, 0.6);
+  font-size: 14px;
+  margin-bottom: 8px;
+  letter-spacing: 0.5px;
+}
+
+
+// ── Page Container ─────────────────────────────────────────
+.pageContainer {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding-block: 32px;
+  padding-inline-start: 42px;
+  padding-inline-end: 55px;
+  box-sizing: border-box;
+  font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif !important;
+}
+
+// ── Search & Filter ────────────────────────────────────────
+.searchFilterSection {
+  display: flex;
+  gap: 1rem;
+  align-items: center;
+  margin-bottom: 2rem;
+  flex-wrap: wrap;
+}
+
+.englishLayout .searchBox {
+  order: 1;
+}
+
+.englishLayout .leftControls {
+  order: 2;
+}
+
+.leftControls {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+}
+
+.categorySelect {
+  min-width: 200px;
+
+  select {
+    width: 100%;
+    padding: .875rem 1rem .875rem 2.5rem;
+    font-size: .95rem;
+    font-family: inherit;
+    border: 1px solid #e0e0e0;
+    border-radius: $radiusSm;
+    background: #fff;
+    cursor: pointer;
+    transition: $transition;
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left 1rem center;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+    }
+  }
+}
+
+.searchBox {
+  flex: 1;
+  position: relative;
+  min-width: 200px;
+
+  input {
+    width: 100%;
+    padding: .875rem 1.25rem .875rem 3rem;
+    font-size: .95rem;
+    font-family: inherit;
+    border: 1px solid #e0e0e0;
+    border-radius: $radiusSm;
+    background: #fff;
+    transition: $transition;
+    box-sizing: border-box;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 3px rgba(204, 196, 167, .3);
+    }
+
+    &::placeholder {
+      color: $textLight;
+    }
+  }
+}
+
+.searchIcon {
+  position: absolute;
+  left: 1rem;
+  top: 50%;
+  transform: translateY(-50%);
+  pointer-events: none;
+
+  svg {
+    width: 20px;
+    height: 20px;
+    stroke: $textLight;
+    fill: none;
+  }
+}
+
+// ── Courses Grid ───────────────────────────────────────────
+.coursesGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+
+// ── Course Card ────────────────────────────────────────────
+.courseCard {
+  background: #fff;
+  border-radius: $radiusMd;
+  overflow: hidden;
+  box-shadow: $shadowSoft;
+  transition: $transition;
+  animation: slideUp .6s ease both;
+
+  &:hover {
+    transform: translateY(-5px);
+    box-shadow: $shadowHover;
+
+    .courseImage img {
+      transform: scale(1.05);
+    }
+  }
+}
+
+.courseImage {
+  position: relative;
+  height: 200px;
+  overflow: hidden;
+
+  img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: $transition;
+  }
+}
+
+.imageAltText {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 180px; // same as image height
+  width: 100%;
+  color: #777;
+  font-size: 14px;
+  font-weight: 500;
+  text-align: center;
+  border-radius: 8px;
+}
+
+.courseCategory {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  background: rgba(45, 45, 45, .85);
+  color: #fff;
+  padding: .54rem 1rem;
+  border-radius: 50px;
+  font-size: .8rem;
+  font-weight: 600;
+  backdrop-filter: blur(5px);
+  margin-right: 15px;
+}
+
+.courseContent {
+  padding: 1.5rem;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+}
+
+.courseTitle {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: $textDark;
+  margin: 0 0 .75rem;
+  line-height: 1.4;
+  text-decoration: none;
+}
+
+.courseRegisterBtn {
+  display: inline-block;
+  color: #000000;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: .5rem 1rem;
+  border-radius: $radiusSm;
+  transition: $transition;
+  text-decoration: none;
+
+  &:hover {
+    color: $textDark;
+    background: $bgLight;
+  }
+}
+
+.courseRegisterText {
+  display: inline-block;
+  color: #000000;
+  font-size: .0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  background: none;
+  border: none;
+  font-family: inherit;
+  padding: .5rem 1rem;
+  border-radius: $radiusSm;
+  transition: $transition;
+  text-decoration: none;
+
+  &:hover {
+    color: $textDark;
+    background: $bgLight;
+  }
+}
+
+.courseRegisterTextAlt {
+  color: #000000 !important;
+
+  &:hover {
+    background: $bgLight;
+  }
+}
+
+// ── Load More ──────────────────────────────────────────────
+.loadMoreSection {
+  text-align: center;
+  margin-top: 2rem;
+}
+
+.btnLoadMore {
+  display: inline-flex;
+  align-items: center;
+  gap: .5rem;
+  background: linear-gradient(135deg, $primary 0%, $primaryDark 100%);
+  color: #000000;
+  padding: 1rem 2rem;
+  border-radius: $radiusSm;
+  border: none;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: linear-gradient(135deg, $primaryDark 0%, #a69f85 100%);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 15px rgba(204, 196, 167, .4);
+  }
+}
+
+// ── No Results ─────────────────────────────────────────────
+.noResults {
+  text-align: center;
+  padding: 3rem;
+  color: $textLight;
+  font-size: 1.1rem;
+  grid-column: 1 / -1;
+}
+
+// ── Text Truncation ───────────────────────────────────────
+
+.truncate3 {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  /* number of lines */
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ── Modal ──────────────────────────────────────────────────
+
+.peoplePickerWrapper {
+
+  // Main input container
+  :global(.ms-BasePicker-text) {
+    border: none !important;
+    border-radius: 6px;
+  }
+
+  // Input field inside
+  :global(.ms-BasePicker-input) {
+    padding: 2px !important;
+  }
+
+  // Remove focus border glow
+  :global(.ms-BasePicker-text:focus-within) {
+    border: none !important;
+    box-shadow: none !important;
+  }
+}
+
+
+.clearFilterBtn {
+  padding: .875rem 2rem;
+  border: 1px solid #ccc;
+  background: #ccc4a7;
+  cursor: pointer;
+  border-radius: 8px;
+  height: 50px;
+  font-size: 15.2px;
+
+  &:hover {
+    background: #b5ad91;
+  }
+
+}
+
+.modalOverlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, .6);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 9999;
+  backdrop-filter: blur(4px);
+  animation: fadeIn .2s ease both;
+}
+
+.modal {
+  background: #fff;
+  border-radius: $radiusMd;
+  width: 580px;
+  max-width: 95vw;
+  max-height: 90vh;
+  overflow-y: auto;
+  box-shadow: 0 25px 50px rgba(0, 0, 0, .25);
+  animation: slideUp .3s ease both;
+  font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif !important;
+}
+
+.modalHeader {
+  background: linear-gradient(135deg, $primary 0%, $primaryDark 100%);
+  padding: 1rem 1.25rem;
+  border-radius: $radiusMd $radiusMd 0 0;
+  position: relative;
+  display: flex;
+  align-items: center;
+
+  h2 {
+    color: #fff;
+    font-size: 1rem;
+    font-weight: 600;
+    margin: 0;
+    padding-inline-start: .5rem;
+  }
+}
+
+.modalClose {
+  margin-inline-start: auto;
+  background: rgba(255, 255, 255, .2);
+  border: none;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition: $transition;
+
+  &:hover {
+    background: rgba(255, 255, 255, .35);
+  }
+
+  svg {
+    width: 16px;
+    height: 16px;
+    stroke: #fff;
+    stroke-width: 2;
+    fill: none;
+  }
+}
+
+.modalBody {
+  margin: 16px 10px 16px 10px;
+}
+
+// ── Form Sections ──────────────────────────────────────────
+.formSection {
+  margin-bottom: .75rem;
+}
+
+.formSectionTitle {
+  font-size: .8rem;
+  font-weight: 600;
+  color: $primaryDark;
+  margin-bottom: .5rem;
+  display: flex;
+  align-items: center;
+  gap: .4rem;
+
+  svg {
+    width: 14px;
+    height: 14px;
+    fill: $primaryDark;
+    flex-shrink: 0;
+  }
+}
+
+.autoFillNote {
+  font-size: .7rem;
+  color: $textLight;
+  font-style: italic;
+  margin-bottom: .5rem;
+  text-align: start;
+}
+
+.formRow {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: .6rem;
+  margin-bottom: .6rem;
+
+  &:last-child {
+    margin-bottom: 0;
+  }
+}
+
+.formRowSingle {
+  grid-template-columns: 1fr;
+}
+
+.formRowTriple {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.formGroup {
+  display: flex;
+  flex-direction: column;
+  gap: .25rem;
+
+  label {
+    font-size: .75rem;
+    font-weight: 500;
+    color: $textDark;
+    text-align: start;
+  }
+
+  input,
+  select,
+  textarea {
+    padding: .5rem .75rem;
+    font-size: .85rem;
+    font-family: inherit;
+    border: 1px solid #e0e0e0;
+    border-radius: $radiusSm;
+    transition: $transition;
+    background: #fff;
+    text-align: start;
+
+    &:focus {
+      outline: none;
+      border-color: $primary;
+      box-shadow: 0 0 0 2px rgba(204, 196, 167, .2);
+    }
+  }
+
+  select {
+    appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='%23666'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+    background-repeat: no-repeat;
+    background-position: left .75rem center;
+    padding-left: 2rem;
+    cursor: pointer;
+  }
+
+  textarea {
+    resize: none;
+    height: 50px;
+  }
+}
+
+.autoFilled {
+  background: #f9f9f7 !important;
+  color: $textLight !important;
+  border-style: dashed !important;
+}
+
+.required {
+  color: #e74c3c;
+  margin-left: 2px;
+}
+
+// ── Modal Footer ───────────────────────────────────────────
+.modalFooter {
+  padding: .75rem 1.25rem;
+  background: $bgLight;
+  border-radius: 0 0 $radiusMd $radiusMd;
+  display: flex;
+  gap: .75rem;
+}
+
+.btnSubmit {
+  background: linear-gradient(135deg, $primary 0%, $primaryDark 100%);
+  color: #f2f2f2;
+  padding: .6rem 1.5rem;
+  border-radius: $radiusSm;
+  border: none;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: $transition;
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+
+  svg {
+    width: 16px;
+    height: 16px;
+    fill: #f2f2f2;
+  }
+
+  &:hover {
+    background: linear-gradient(135deg, $primaryDark 0%, #a69f85 100%);
+    transform: translateY(-1px);
+  }
+}
+
+.btnCancel {
+  background: #fff;
+  color: $textDark;
+  padding: .6rem 1.25rem;
+  border-radius: $radiusSm;
+  border: 1px solid #e0e0e0;
+  font-family: inherit;
+  font-size: .9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: $transition;
+
+  &:hover {
+    background: $bgLight;
+    border-color: $primary;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+// ── Animations ─────────────────────────────────────────────
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+
+  to {
+    opacity: 1;
+  }
+}
+
+// ── Responsive ─────────────────────────────────────────────
+@media (max-width: 1100px) {
+  .coursesGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .heroBanner {
+    padding: 2.5rem 1.5rem;
+
+    h1 {
+      font-size: 1.8rem;
+    }
+
+    p {
+      font-size: .95rem;
+    }
+  }
+
+  .pageContainer {
+    padding: 1.5rem;
+  }
+
+  .searchFilterSection {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+  }
+
+  .leftControls {
+    display: flex;
+    flex-direction: row;
+    gap: 0.5rem;
+    width: 100%;
+  }
+
+  .clearFilterBtn {
+    flex: 1;
+    padding: 0.875rem 0.75rem;
+    font-size: 0.85rem;
+    text-align: center;
+    white-space: nowrap;
+  }
+
+  .categorySelect {
+    flex: 1;
+
+    select {
+      width: 100%;
+      padding: 0.875rem 0.75rem;
+      font-size: 0.85rem;
+    }
+  }
+
+  .searchBox {
+    width: 100%;
+    min-width: unset;
+  }
+
+  .searchIcon {
+    left: 0.75rem;
+  }
+
+  .coursesGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+
+  .courseImage {
+    height: 180px;
+  }
+
+  .formRow {
+    grid-template-columns: 1fr;
+    gap: 0.5rem;
+  }
+
+  .formRowTriple {
+    grid-template-columns: 1fr;
+  }
+
+  .modal {
+    width: 95%;
+    max-height: 85vh;
+  }
+
+  .modalHeader {
+    padding: 0.875rem 1rem;
+    gap: 10px;
+  }
+
+  .modalBody {
+    margin: 0.75rem;
+  }
+
+  .formGroup {
+
+    select,
+    textarea {
+      padding: 0.5rem 0.7rem;
+      font-size: 0.8rem;
+    }
+  }
+}
+
+:global(.ms-Dropdown-title) {
+  font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif !important;
+  ;
+}
+
+@media (min-width: 369px) and (max-width: 768px) {
+  :global(.ms-Dropdown-container) {
+    width: 70% !important;
+  }
+}
+
+@media (max-width: 368px) {
+  :global(.ms-Dropdown-container) {
+    min-width: 180px !important;
+  }
+}

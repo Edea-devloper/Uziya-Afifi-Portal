@@ -1,0 +1,40 @@
+{
+  "$schema": "https://developer.microsoft.com/json-schemas/spfx-build/package-solution.schema.json",
+  "solution": {
+    "name": "afifi-portal-client-side-solution",
+    "id": "26c26fb5-ad28-4086-a975-131431203ce0",
+    "version": "1.0.0.23",
+    "includeClientSideAssets": true,
+    "skipFeatureDeployment": true,
+    "isDomainIsolated": false,
+    "developer": {
+      "name": "",
+      "websiteUrl": "",
+      "privacyUrl": "",
+      "termsOfUseUrl": "",
+      "mpnId": "Undefined-1.18.2"
+    },
+    "metadata": {
+      "shortDescription": {
+        "default": "afifi-portal description"
+      },
+      "longDescription": {
+        "default": "afifi-portal description"
+      },
+      "screenshotPaths": [],
+      "videoUrl": "",
+      "categories": []
+    },
+    "features": [
+      {
+        "title": "afifi-portal Feature",
+        "description": "The feature that activates elements of the afifi-portal solution.",
+        "id": "295aef94-de31-4f0d-b0b2-265e4747419c",
+        "version": "1.0.0.23"
+      }
+    ]
+  },
+  "paths": {
+    "zippedPackage": "solution/afifi-portal.sppkg"
+  }
+}

@@ -1,0 +1,33 @@
+import {
+  readSPListCacheThenRefresh,
+} from "../../../utilities/cache/cache-sharepoint";
+import { CacheEnv, CacheDelta, CacheOptions } from "../../../utilities/cache/cache-core";
+import { WebPartContext } from "@microsoft/sp-webpart-base";
+export async function readHomePageFlashingCacheThenRefresh(
+  context: WebPartContext,
+  listId: string,
+  onDelta?: (delta: CacheDelta<any[]>) => void,
+  cacheOptions?: CacheOptions
+): Promise<{ env: CacheEnv<any[]> | null; cacheKey: string }> {
+  return readSPListCacheThenRefresh<any>(
+    context,
+    listId,
+    onDelta,
+    {
+      select: [
+        "*",
+        "Attachments",
+        "AttachmentFiles",
+        "URL",
+        "Image"
+      ],
+      expand: ["AttachmentFiles"],
+      filter: "IsActive eq 1",
+      orderBy: "Order0",
+      ascending: true,
+      top: 5000,
+      fetchAll: true
+    },
+    cacheOptions
+  );
+}

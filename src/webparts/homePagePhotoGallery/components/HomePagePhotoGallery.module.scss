@@ -1,0 +1,384 @@
+@import '~@fluentui/react/dist/sass/References.scss';
+
+.homePagePhotoGallery {
+  overflow: hidden;
+  padding: 1em;
+  color: "[theme:bodyText, default: #323130]";
+  color: var(--bodyText);
+
+  &.teams {
+    font-family: $ms-font-family-fallbacks;
+  }
+}
+
+.welcome {
+  text-align: center;
+}
+
+.welcomeImage {
+  width: 100%;
+  max-width: 420px;
+}
+
+.links {
+  a {
+    text-decoration: none;
+    color: "[theme:link, default:#03787c]";
+    color: var(--link); // note: CSS Custom Properties support is limited to modern browsers only
+
+    &:hover {
+      text-decoration: underline;
+      color: "[theme:linkHovered, default: #014446]";
+      color: var(--linkHovered); // note: CSS Custom Properties support is limited to modern browsers only
+    }
+  }
+}
+
+// PhotoGalleryWebPart.module.scss
+// All class names prefixed with PhotoGallery_
+// Fully responsive for all devices
+
+// ─── Variables ───────────────────────────────────────────────
+
+$primary: #ccc4a7;
+$primary-dark: #b8af94;
+$primary-light: #d9d3bc;
+$secondary: #231F20;
+$accent: #9A8362;
+$text-dark: #2A2218;
+$text-light: #666666;
+$bg-light: #F7F4EE;
+$bg-white: #FFFFFF;
+$shadow-soft: 0 4px 20px rgba(204, 196, 167, 0.15);
+$shadow-medium: 0 8px 30px rgba(0, 0, 0, 0.1);
+$shadow-hover: 0 12px 40px rgba(204, 196, 167, 0.25);
+$radius-sm: 8px;
+$radius-md: 12px;
+$radius-lg: 20px;
+$transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+
+// ─── Breakpoints ─────────────────────────────────────────────
+$bp-xs: 320px;
+$bp-sm: 480px;
+$bp-md: 768px;
+$bp-lg: 1024px;
+$bp-xl: 1280px;
+$bp-xxl: 1400px;
+
+// ─── Mixins ──────────────────────────────────────────────────
+@mixin respond-to($bp) {
+  @if $bp ==xs {
+    @media (max-width: 420px) {
+      @content;
+    }
+  }
+
+  @if $bp ==sm {
+    @media (max-width: 768px) {
+      @content;
+    }
+  }
+
+  @if $bp ==md {
+    @media (max-width: 1023px) {
+      @content;
+    }
+  }
+
+  @if $bp ==lg {
+    @media (max-width: 1279px) {
+      @content;
+    }
+  }
+}
+// @media (max-width: 768px){
+//   .PhotoGallery_title{
+//     font-size: 1.1rem;
+//     min-width: 180px;
+//     height: 130px;
+//   }
+//   .PhotoGallery_section{
+//       padding: 1.25rem 0.875rem;
+//       margin-top: 0;
+//       border-radius: 0;
+//   }
+// }
+
+// ─── Gallery Section ─────────────────────────────────────────
+.PhotoGallery_section {
+  margin-top: 2rem;
+  margin-left: auto;
+  margin-right: auto;
+  padding: 2rem 3rem;
+  background: $bg-white;
+  max-width: $bp-xxl;
+  border-radius: $radius-lg $radius-lg 0 0;
+  box-sizing: border-box;
+  width: 100%;
+  font-family: 'Blender', 'Copperplate', 'Frutiger LT Arabic', sans-serif !important;
+
+  @include respond-to(lg) {
+    padding: 1.75rem 2rem;
+  }
+
+  @include respond-to(md) {
+    padding: 1.5rem 1.5rem;
+    border-radius: $radius-md $radius-md 0 0;
+  }
+
+  @include respond-to(sm) {
+    padding: 1.25rem 1rem;
+    margin-top: 1rem;
+    border-radius: $radius-sm $radius-sm 0 0;
+  }
+
+  @include respond-to(xs) {
+    padding: 1rem 0.75rem;
+  }
+}
+
+// ─── Header ──────────────────────────────────────────────────
+.PhotoGallery_header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  font-family: inherit;
+
+  @include respond-to(sm) {
+    margin-bottom: 1rem;
+  }
+}
+
+// ─── Title ───────────────────────────────────────────────────
+.PhotoGallery_title {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: 1.4rem;
+  font-weight: 700;
+  color: $text-dark;
+  margin: 0;
+
+  i {
+    font-size: 1.3rem;
+    color: $primary;
+  }
+
+  // @include respond-to(md) {
+  //   font-size: 1.2rem;
+
+  //   i {
+  //     font-size: 1.1rem;
+  //   }
+  // }
+
+  @include respond-to(sm) {
+    font-size: 1.1rem;
+
+    i {
+      font-size: 1rem;
+    }
+  }
+}
+
+// ─── Nav Buttons Container ───────────────────────────────────
+.PhotoGallery_nav {
+  display: flex;
+  gap: 0.5rem;
+  flex-shrink: 0;
+}
+
+.PhotoGallery_section[dir="ltr"] .PhotoGallery_nav {
+  flex-direction: row-reverse;
+}
+
+// ─── Nav Button ──────────────────────────────────────────────
+.PhotoGallery_navBtn {
+  width: 40px;
+  height: 40px;
+  border: 2px solid $bg-light;
+  background: $bg-white;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: $transition;
+  color: $text-dark;
+  padding: 0;
+  flex-shrink: 0;
+
+  i {
+    font-size: 0.85rem;
+    transition: $transition;
+  }
+
+  &:hover,
+  &:focus-visible {
+    border-color: $primary;
+    background: $primary;
+    outline: none;
+
+    i {
+      color: $bg-white;
+    }
+  }
+
+  &:focus-visible {     
+    box-shadow: 0 0 0 3px rgba($primary, 0.35);
+  }
+
+  @include respond-to(sm) {
+    width: 36px;
+    height: 36px;
+
+    i {
+      font-size: 0.75rem;
+    }
+  }
+
+  @include respond-to(xs) {
+    width: 32px;
+    height: 32px;
+  }
+}
+
+// ─── Scrollable Row ──────────────────────────────────────────
+.PhotoGallery_scroll {
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  padding-bottom: 1rem;
+  scrollbar-width: thin;
+  scrollbar-color: $primary $bg-light;
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+
+  &::-webkit-scrollbar {
+    height: 6px;
+  }
+
+  &::-webkit-scrollbar-track {
+    background: $bg-light;
+    border-radius: 3px;
+  }
+
+  &::-webkit-scrollbar-thumb {
+    background: $primary;
+    border-radius: 3px;
+  }
+}
+
+// ─── Gallery Item ────────────────────────────────────────────
+.PhotoGallery_item {
+  flex-shrink: 0;
+  width: 200px;
+  border-radius: $radius-md;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  scroll-snap-align: start;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+  font-family: inherit;
+  // transition: $transition;
+
+  &:hover {
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.14);
+    // transform: translateY(-2px);
+  }
+
+  img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    display: block;
+    transition: $transition;
+  }
+
+  &:hover img {
+    transform: scale(1.05);
+  }
+
+  // ── Responsive widths ──
+  // @include respond-to(lg) {
+  //   width: 185px;
+  // }
+
+  // @include respond-to(md) {
+  //   width: 170px;
+  // }
+
+  @include respond-to(sm) {
+    min-width: 180px;
+    height: 130px;
+  }
+
+  @include respond-to(xs) {
+    min-width: 150px;
+    height: 110px;
+  }
+}
+
+// ─── Item Overlay ────────────────────────────────────────────
+.PhotoGallery_itemOverlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background: linear-gradient(to top,
+      rgba(184, 175, 148, 0.88),
+      transparent);
+  padding: 1.5rem 1.25rem 1.5rem;
+  color: $bg-white;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-align: center;
+  line-height: 1.5;
+  word-break: break-word;
+  font-family: inherit;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  letter-spacing: 0.3px;
+
+  @include respond-to(sm) {
+    font-size: 0.78rem;
+    padding: 2rem 0.8rem 1rem;
+    line-height: 1.4;
+  }
+
+  @include respond-to(xs) {
+    font-size: 0.72rem;
+    padding: 1.75rem 0.6rem 0.8rem;
+    line-height: 1.4;
+  }
+}
+
+.PhotoGallery_navImg {
+  height: 15px;
+}
+.PhotoGallery_navImageIcon {
+  height: 20px;
+}
+
+:global {
+  div[data-automation-id="CanvasLayout"]>div:last-child>div[data-automation-id="CanvasZone"]>div[data-automation-id="CanvasZone-SectionContainer"] {
+    max-width: 1400px !important;
+  }
+  div[data-automation-id="CanvasLayout"]>div:last-child>div[data-automation-id="CanvasZone"] {
+    background-color: #F7F4EE !important;
+  }
+}
+
+.PhotoGallery_noDataLabel{
+  padding: 1rem 0;
+  margin: 0;
+  font-size: 0.9rem;
+  color: $text-light;
+  text-align: center;
+}
